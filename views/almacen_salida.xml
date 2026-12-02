@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+  <!--
+    Salida del almacén de una venta: se pueden capturar las cantidades hechas, pero no agregar
+    ni borrar renglones (lo que se entrega se cambia en la cotización, para que la venta, la
+    entrega y la factura digan lo mismo, paquetes incluidos).
+
+    Solo en transferencias que vienen de una venta (sale_id): las recepciones, los traslados y
+    las entregas hechas a mano siguen como siempre.
+
+    En Odoo 16 la lista de renglones lee las opciones «create» y «delete» (un dominio sobre la
+    transferencia); «no_create»/«no_delete», que usaba la versión anterior, no hacían nada.
+  -->
   <record id="stock_picking_form_lock_add_lines" model="ir.ui.view">
     <field name="name">stock.picking.form.lock.add.lines</field>
     <field name="model">stock.picking</field>
     <field name="inherit_id" ref="stock.view_picking_form"/>
     <field name="arch" type="xml">
 
-      <!-- MOVES (sin paquete) -->
-      <xpath expr="//field[@name='move_ids_without_package']" position="attributes">
-        <!-- Permite editar cantidades, pero sin crear ni borrar líneas -->
-        <attribute name="editable">bottom</attribute>
-        <attribute name="options">{'no_create': True, 'no_delete': True}</attribute>
+      <xpath expr="//field[@name='origin']" position="after">
+        <field name="sale_id" invisible="1"/>
       </xpath>
 
-      <!-- MOVES LÍNEA A LÍNEA (operaciones detalladas) - Campo no disponible en Odoo 16 -->
-      <!-- <xpath expr="//field[@name='move_ids']" position="attributes">
-        <attribute name="editable">bottom</attribute>
-        <attribute name="options">{'no_create': True, 'no_delete': True}</attribute>
-      </xpath> -->
+      <xpath expr="//field[@name='move_ids_without_package']" position="attributes">
+        <attribute name="options">{'create': [('sale_id', '=', False)], 'delete': [('sale_id', '=', False)]}</attribute>
+      </xpath>
 
     </field>
   </record>

@@ -3,14 +3,14 @@
 # pylint: skip-file
 {
     "name": "Sale Product Pack",
-    "version": "16.0.1.0.3",
+    "version": "16.0.1.0.4",
     "category": "Sales",
     "summary": "This module allows you to sell product packs",
     "website": "https://github.com/OCA/product-pack",
     "author": "NaN·tic, ADHOC SA, Tecnativa, Odoo Community Association (OCA)",
     "maintainers": ["ernestotejeda"],
     "license": "AGPL-3",
-    "depends": ["product_pack", "sale"],
+    "depends": ["product_pack", "sale", "sale_stock"],
     "data": [
         "security/ir.model.access.csv", 
         "views/product_pack_line_views.xml",
